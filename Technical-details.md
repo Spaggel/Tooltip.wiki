@@ -47,16 +47,16 @@ This class provides the swatch attribute data for configurable products.
 
 This is where the `ProductSwatchPlugin` class comes is. This plugin intercepts the `setTemplate` call using a *before* handler (`beforeSetTemplate`) and sets it to the custom template (`vendor/spaggel/tooltip/view/frontend/templates/product/view/renderer.phtml`).
 
-
+## Frontend 
 ### Handling configurable products
-To make the module work with configurable products, a change on the *swatch* HTML structure is needed. To achieve this, a change to the swatch renderer (javascript) is needed and we need to override the template (See [[ProductSwatchPlugin|#overriding-the-configurable-products-renderer-productswatchplugin]]).
+To make the module work with configurable products, a change on the *swatch* HTML structure is needed. To achieve this, a change to the swatch renderer (javascript) is needed and we need to override the template (See ProductSwatchPlugin).
 
 #### Extending the core swatch renderer
 Extended by: `vendor/spaggel/tooltip/view/frontend/web/js/swatch-renderer.js`.
 
 The extended swatch renderer will, if tooltip content is available, render additional HTML. This happens in the call to `container.append().
 
-See:
+Part of the code:
 
 ```js
 container.append(
@@ -66,3 +66,31 @@ container.append(
     label +
     toolTipHtml + // the tooltip content (or an empty string)
 ```
+
+#### Actually using the renderer
+Because Magento 2.2 does not use the identifier, but the path to the file when initializing the swatches renderer, we can not override it easily. The template *(template info in the ProductSwatchPlugin part)* gets extended and the `SwatchRenderer` is used for initializing.  
+
+Default init:
+```js
+"[data-role=swatch-options]": {
+    "Magento_Swatches/js/swatch-renderer": {
+```
+Full file: `vendor/magento/module-swatches/view/frontend/templates/product/view/renderer.phtml`
+
+New init: 
+```js
+"[data-role=swatch-options]": {
+    "SwatchRenderer": {
+```
+Full file: `vendor/spaggel/tooltip/view/frontend/templates/product/view/renderer.phtml`
+
+`SwatchRenderer` is defined using `requirejs-config.js` in the module.
+
+#### Making the tooltips work
+Magento loads the tooltips using JS. By doing so, we can not use things like `$(document).ready()` and init our tooltips. To overcome this problem we bind to the event `swatch.initialized` on the swatches and then init the tooltips.
+
+```js
+$('[data-role=swatch-options]').on('swatch.initialized'
+```
+
+Full file: `vendor/spaggel/tooltip/view/frontend/templates/product/view/renderer.phtml`
