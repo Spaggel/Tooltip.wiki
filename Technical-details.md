@@ -47,6 +47,22 @@ This class provides the swatch attribute data for configurable products.
 
 This is where the `ProductSwatchPlugin` class comes is. This plugin intercepts the `setTemplate` call using a *before* handler (`beforeSetTemplate`) and sets it to the custom template (`vendor/spaggel/tooltip/view/frontend/templates/product/view/renderer.phtml`).
 
-**More info about why we need a custom template is coming soon**
 
-### 
+### Handling configurable products
+To make the module work with configurable products, a change on the *swatch* HTML structure is needed. To achieve this, a change to the swatch renderer (javascript) is needed and we need to override the template (See [[ProductSwatchPlugin|#overriding-the-configurable-products-renderer-productswatchplugin]]).
+
+#### Extending the core swatch renderer
+Extended by: `vendor/spaggel/tooltip/view/frontend/web/js/swatch-renderer.js`.
+
+The extended swatch renderer will, if tooltip content is available, render additional HTML. This happens in the call to `container.append().
+
+See:
+
+```js
+container.append(
+    '<div class="' + classes.attributeClass + ' ' + item.code + '" ' +
+    'attribute-code="' + item.code + '" ' +
+    'attribute-id="' + item.id + '">' +
+    label +
+    toolTipHtml + // the tooltip content (or an empty string)
+```
