@@ -41,8 +41,12 @@ This class provides the swatch attribute data for configurable products.
 
 - Override `getAttributesData()` to add the `tooltip` field to the result array. The data from getAttributes data is used in `getJsonConfig()` which is found in the `Magento\ConfigurableProduct\Block\Product\View\Type\Configurable` class.
 
-#### Overriding the configurable products renderer
+#### Overriding the configurable products renderer (ProductSwatchPlugin)
 
  The `getJsonConfig()` method outputs the config as JSON object on the product view page. The (default)template which calls this method is: `Magento_Swatches::product/view/renderer.phtml`. This template is defined as a constant (in Magento 2.2) and is called using the `getRendererTemplate()` in the `ConfigurableAttributeData` class. This prevents us from setting a template using XML.
 
 This is where the `ProductSwatchPlugin` class comes is. This plugin intercepts the `setTemplate` call using a *before* handler (`beforeSetTemplate`) and sets it to the custom template (`vendor/spaggel/tooltip/view/frontend/templates/product/view/renderer.phtml`).
+
+**More info about why we need a custom template is coming soon**
+
+### 
