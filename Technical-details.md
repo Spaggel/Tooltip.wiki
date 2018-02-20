@@ -54,7 +54,7 @@ To make the module work with configurable products, a change on the *swatch* HTM
 #### Extending the core swatch renderer
 Extended by: `vendor/spaggel/tooltip/view/frontend/web/js/swatch-renderer.js`.
 
-The extended swatch renderer will, if tooltip content is available, render additional HTML. This happens in the call to `container.append().
+The extended swatch renderer will, if tooltip content is available, render additional HTML. This happens in the call to `container.append()`.
 
 Part of the code:
 
