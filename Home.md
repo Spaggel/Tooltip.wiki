@@ -1,3 +1,4 @@
-Todo.
+# Product attribute tooltips
 
-please check the technical page for some info
+- Userguide can be found [here](Userguide.md).
+- Technical information can be found [here](Technical-details.md).
