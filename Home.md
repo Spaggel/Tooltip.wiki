@@ -1,4 +1,4 @@
 # Product attribute tooltips
 
-- Userguide can be found [here](Userguide.md).
-- Technical information can be found [here](Technical-details.md).
+- Userguide can be found [here](https://github.com/Spaggel/Tooltip/wiki/Userguide).
+- Technical information can be found [here](https://github.com/Spaggel/Tooltip/wiki/Technical-details).
