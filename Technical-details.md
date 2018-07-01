@@ -1,6 +1,6 @@
 # Intro
 
-This module overwrites some core classes using the Magento plugin system or `di.xml` with the `prefer` tag for example.
+This module extends/overrides some core classes using the di.xml or with plugins/observers.
 
 The following list will give you some more info on how the module works.
 
