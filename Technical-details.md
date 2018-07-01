@@ -8,14 +8,9 @@ The following list will give you some more info on how the module works.
 The module adds a single column to the `eav_attribute` table. This table keeps track of attribute properties. The column added is `tooltip` with the type `TEXT`. This stores the tooltip content.
 
 ## Extending the core
-
-### `Magento\Catalog\Block\Adminhtml\Product\Attribute\Edit\Tab\Main`:
-Extended by: `Spaggel\Tooltip\Block\Adminhtml\Product\Attribute\Edit\Tab\Main`
-
-This class is used to create the main tab for *Stores > Attributes > Product > Edit (any attribute)* and add a `tooltip` field.
-
-- Override the `__construct()` method to inject a WYSIWYG config instance
-- Override `_prepareForm()` to add an extra `editor` field using the WYSIWYG config.
+### Adding the extra form field
+Observer: `Observer/AddTooltipToAttributeObserver`:
+This observer is responsible for adding an extra field to the product attribute edit form. The `product_attribute_form_build_main_tab` event is used to get access to the form.
 
 ### `Magento\Catalog\Block\Product\View\Attributes`:
 Extended by: `Spaggel\Tooltip\Block\Product\View\Attributes` 
